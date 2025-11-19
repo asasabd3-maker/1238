@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FermentoMaster - نظام إدارة التخمير</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        .fermentation-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        .room-card {
+            transition: all 0.3s ease;
+        }
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-amber-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-feather="droplet" class="w-8 h-8"></i>
+                <h1 class="text-2xl font-bold">FermentoMaster</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <button class="flex items-center space-x-1 bg-amber-700 px-3 py-2 rounded-lg">
+                        <i data-feather="user" class="w-5 h-5"></i>
+                        <span>حساب المدير</span>
+                        <i data-feather="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <button class="bg-amber-800 p-2 rounded-lg">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- Dashboard Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-gray-500">إجمالي الغرف</h3>
+                    <i data-feather="home" class="text-amber-600"></i>
+                </div>
+                <p class="text-2xl font-bold mt-2">10</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-gray-500">قيد التخمير</h3>
+                    <i data-feather="clock" class="text-amber-600"></i>
+                </div>
+                <p class="text-2xl font-bold mt-2">4</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-gray-500">جاهزة</h3>
+                    <i data-feather="check-circle" class="text-amber-600"></i>
+                </div>
+                <p class="text-2xl font-bold mt-2">6</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-gray-500">الحرارة</h3>
+                    <i data-feather="thermometer" class="text-amber-600"></i>
+                </div>
+                <p class="text-2xl font-bold mt-2">24°C</p>
+            </div>
+        </div>
+
+        <!-- Rooms Section -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-gray-800">إدارة الغرف</h2>
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2">
+                    <i data-feather="plus" class="w-4 h-4"></i>
+                    <span>إضافة غرفة</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <!-- Room Card -->
+                <div class="room-card bg-white border border-amber-200 rounded-lg p-4 shadow-sm hover:border-amber-400">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="font-bold text-lg">الغرفة 1</h3>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">جاهزة</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-600 mb-2">
+                        <i data-feather="box" class="w-4 h-4"></i>
+                        <span>25 صنف</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-600 mb-3">
+                        <i data-feather="thermometer" class="w-4 h-4"></i>
+                        <span>24°C</span>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="bg-amber-100 text-amber-800 p-2 rounded-lg">
+                            <i data-feather="edit" class="w-4 h-4"></i>
+                        </button>
+                        <button class="bg-blue-100 text-blue-800 p-2 rounded-lg">
+                            <i data-feather="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                        <button class="bg-red-100 text-red-800 p-2 rounded-lg">
+                            <i data-feather="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fermenting Room Card -->
+                <div class="room-card fermentation-animation bg-white border border-purple-200 rounded-lg p-4 shadow-sm hover:border-purple-400">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="font-bold text-lg">الغرفة 2</h3>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">تخمير</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-600 mb-2">
+                        <i data-feather="box" class="w-4 h-4"></i>
+                        <span>18 صنف</span>
+                    </div>
+                    <div class="mb-3">
+                        <div class="flex justify-between text-xs text-gray-500 mb-1">
+                            <span>الوقت المتبقي</span>
+                            <span>32:15:45</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="bg-amber-100 text-amber-800 p-2 rounded-lg">
+                            <i data-feather="edit" class="w-4 h-4"></i>
+                        </button>
+                        <button class="bg-blue-100 text-blue-800 p-2 rounded-lg">
+                            <i data-feather="pause" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- More Room Cards -->
+                <!-- Repeat similar structure for other rooms -->
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-gray-800">سجل الحركات</h2>
+                <div class="flex space-x-2">
+                    <button class="border border-gray-300 px-4 py-2 rounded-lg flex items-center space-x-2">
+                        <i data-feather="filter" class="w-4 h-4"></i>
+                        <span>تصفية</span>
+                    </button>
+                    <button id="exportPdf" class="bg-amber-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2">
+                        <i data-feather="download" class="w-4 h-4"></i>
+                        <span>تصدير PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">التاريخ</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الغرفة</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">العملية</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الكمية</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المستخدم</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-07-15 14:30</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">الغرفة 1</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600">إدخال</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">+25</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">المدير</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <button class="text-amber-600 hover:text-amber-800 mr-2">
+                                    <i data-feather="edit" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-07-15 10:15</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">الغرفة 2</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-purple-600">بدء تخمير</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">المدقق</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <button class="text-amber-600 hover:text-amber-800 mr-2">
+                                    <i data-feather="edit" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-07-14 16:45</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">الغرفة 3</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600">إخراج</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">-12</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">المدير</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <button class="text-amber-600 hover:text-amber-800 mr-2">
+                                    <i data-feather="edit" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Fermentation Stats -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">إحصائيات التخمير</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                    <canvas id="fermentationChart" height="300"></canvas>
+                </div>
+                <div>
+                    <canvas id="temperatureChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Room Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden" id="addRoomModal">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">إضافة غرفة جديدة</h3>
+                <button id="closeAddRoomModal" class="text-gray-500 hover:text-gray-700">
+                    <i data-feather="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">اسم الغرفة</label>
+                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">درجة الحرارة الحالية</label>
+                    <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">السعة القصوى</label>
+                    <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" id="cancelAddRoom" class="px-4 py-2 border border-gray-300 rounded-lg">إلغاء</button>
+                    <button type="submit" class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Fermentation Chart
+            const fermentationCtx = document.getElementById('fermentationChart').getContext('2d');
+            const fermentationChart = new Chart(fermentationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['الغرفة 1', 'الغرفة 2', 'الغرفة 3', 'الغرفة 4', 'الغرفة 5'],
+                    datasets: [{
+                        label: 'عدد عمليات التخمير',
+                        data: [12, 19, 8, 15, 7],
+                        backgroundColor: 'rgba(217, 119, 6, 0.7)',
+                        borderColor: 'rgba(217, 119, 6, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            rtl: true
+                        }
+                    }
+                }
+            });
+
+            // Temperature Chart
+            const temperatureCtx = document.getElementById('temperatureChart').getContext('2d');
+            const temperatureChart = new Chart(temperatureCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1', '2', '3', '4', '5', '6', '7'],
+                    datasets: [{
+                        label: 'متوسط درجة الحرارة (°C)',
+                        data: [22, 23, 24, 23, 25, 24, 23],
+                        fill: false,
+                        backgroundColor: 'rgba(126, 34, 206, 0.7)',
+                        borderColor: 'rgba(126, 34, 206, 1)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            rtl: true
+                        }
+                    }
+                }
+            });
+
+            // Export to PDF
+            document.getElementById('exportPdf').addEventListener('click', function() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                doc.text('سجل حركات FermentoMaster', 105, 15, { align: 'center' });
+                doc.autoTable({
+                    html: 'table',
+                    startY: 25,
+                    styles: {
+                        font: 'tajawal',
+                        fontStyle: 'normal',
+                        halign: 'right'
+                    }
+                });
+                doc.save('سجل_الحركات.pdf');
+            });
+
+            // Modal handling
+            const addRoomModal = document.getElementById('addRoomModal');
+            const closeAddRoomModal = document.getElementById('closeAddRoomModal');
+            const cancelAddRoom = document.getElementById('cancelAddRoom');
+
+            document.querySelector('button:contains("إضافة غرفة")').addEventListener('click', function() {
+                addRoomModal.classList.remove('hidden');
+            });
+
+            closeAddRoomModal.addEventListener('click', function() {
+                addRoomModal.classList.add('hidden');
+            });
+
+            cancelAddRoom.addEventListener('click', function() {
+                addRoomModal.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

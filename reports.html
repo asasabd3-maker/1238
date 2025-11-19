@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FermentoMaster - التقارير والإحصاءات</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        .report-card {
+            transition: all 0.3s ease;
+        }
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-amber-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-feather="droplet" class="w-8 h-8"></i>
+                <h1 class="text-2xl font-bold">FermentoMaster</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <button class="flex items-center space-x-1 bg-amber-700 px-3 py-2 rounded-lg">
+                        <i data-feather="user" class="w-5 h-5"></i>
+                        <span>حساب المدير</span>
+                        <i data-feather="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <button class="bg-amber-800 p-2 rounded-lg">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">التقارير والإحصاءات</h2>
+            <div class="flex space-x-2">
+                <button class="bg-amber-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2">
+                    <i data-feather="calendar" class="w-4 h-4"></i>
+                    <span>اختر الفترة</span>
+                </button>
+                <button id="exportReportPdf" class="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2">
+                    <i data-feather="download" class="w-4 h-4"></i>
+                    <span>تصدير PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Report Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+            <div class="report-card bg-white p-6 rounded-xl shadow">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-gray-500">إجمالي الحركات</h3>
+                        <p class="text-3xl font-bold mt-2">142</p>
+                    </div>
+                    <div class="p-3 bg-blue-100 rounded-lg">
+                        <i data-feather="activity" class="text-blue-600 w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <p class="text-sm text-gray-500 flex items-center">
+                        <span class="text-green-500 flex items-center">
+                            <i data-feather="arrow-up" class="w-4 h-4 mr-1"></i>
+                            12% زيادة
+                        </span>
+                        <span class="mx-2">|</span>
+                        عن الشهر الماضي
+                    </p>
+                </div>
+            </div>
+
+            <div class="report-card bg-white p-6 rounded-xl shadow">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-gray-500">عمليات التخمير</h3>
+                        <p class="text-3xl font-bold mt-2">28</p>
+                    </div>
+                    <div class="p-3 bg-purple-100 rounded-lg">
+                        <i data-feather="clock" class="text-purple-600 w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <p class="text-sm text-gray-500 flex items-center">
+                        <span class="text-green-500 flex items-center">
+                            <i data-feather="arrow-up" class="w-4 h-4 mr-1"></i>
+                            8% زيادة
+                        </span>
+                        <span class="mx-2">|</span>
+                        عن الشهر الماضي
+                    </p>
+                </div>
+            </div>
+
+            <div class="report-card bg-white p-6 rounded-xl shadow">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-gray-500">متوسط الحرارة</h3>
+                        <p class="text-3xl font-bold mt-2">23.4°C</p>
+                    </div>
+                    <div class="p-3 bg-amber-100 rounded-lg">
+                        <i data-feather="thermometer" class="text-amber-600 w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <p class="text-sm text-gray-500 flex items-center">
+                        <span class="text-red-500 flex items-center">
+                            <i data-feather="arrow-down" class="w-4 h-4 mr-1"></i>
+                            1.2°C انخفاض
+                        </span>
+                        <span class="mx-2">|</span>
+                        عن الشهر الماضي
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="text-lg font-semibold mb-4">حركة الغرف خلال الشهر</h3>
+                <canvas id="roomActivityChart" height="250"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <h3 class="text-lg font-semibold mb-4">توزيع حالات التخمير</h3>
+                <canvas id="fermentationStatusChart" height="250"></canvas>
+            </div>
+        </div>
+
+        <!-- Temperature Log -->
+        <div class="bg-white rounded-xl shadow p-6 mb-6">
+            <h3 class="text-lg font-semibold mb-4">سجل درجات الحرارة</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">التاريخ</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الغرفة</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">درجة الحرارة</th>
+                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المسجل</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-07-15 14:30</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">الغرفة 1</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">24°C</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">المدير</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-07-15 10:15</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">الغرفة 2</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">23°C</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">المدقق</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-07-14 16:45</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">الغرفة 3</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">25°C</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">المدير</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Room Activity Chart
+            const roomActivityCtx = document.getElementById('roomActivityChart').getContext('2d');
+            const roomActivityChart = new Chart(roomActivityCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1 يوليو', '5 يوليو', '10 يوليو', '15 يوليو', '20 يوليو', '25 يوليو', '30 يوليو'],
+                    datasets: [
+                        {
+                            label: 'إدخال',
+                            data: [12, 19, 15, 22, 18, 25, 30],
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'إخراج',
+                            data: [8, 12, 10, 15, 20, 18, 22],
+                            borderColor: 'rgba(239, 68, 68, 1)',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            rtl: true
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Fermentation Status Chart
+            const fermentationStatusCtx = document.getElementById('fermentationStatusChart').getContext('2d');
+            const fermentationStatusChart = new Chart(fermentationStatusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['قيد التخمير', 'تم التخمير', 'جاهزة', 'فارغة'],
+                    datasets: [{
+                        data: [4, 3, 6, 2],
+                        backgroundColor: [
+                            'rgba(124, 58, 237, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(156, 163, 175, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(124, 58, 237, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(156, 163, 175, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            rtl: true
+                        }
+                    }
+                }
+            });
+
+            // Export Report to PDF
+            document.getElementById('exportReportPdf').addEventListener('click', function() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                doc.text('تقرير FermentoMaster', 105, 15, { align: 'center' });
+                doc.autoTable({
+                    html: 'table',
+                    startY: 25,
+                    styles: {
+                        font: 'tajawal',
+                        fontStyle: 'normal',
+                        halign: 'right'
+                    }
+                });
+                doc.save('تقرير_الاحصائيات.pdf');
+            });
+        });
+    </script>
+</body>
+</html>
